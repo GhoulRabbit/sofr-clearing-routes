@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite this preprint."
+type: generic
+title: "Clearing routes and the rank of SOFR"
+authors:
+  - family-names: Nie
+    given-names: Zirun
+version: "1.0"
+date-released: "2026-12-14"
+url: "https://ghoulrabbit.github.io/sofr-clearing-routes/"
+repository-code: "https://github.com/GhoulRabbit/sofr-clearing-routes"

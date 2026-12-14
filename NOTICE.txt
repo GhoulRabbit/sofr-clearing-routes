@@ -1,0 +1,20 @@
+New York Fed data notice
+
+© 2026 Federal Reserve Bank of New York. Content from the New York Fed subject to the Terms of Use at newyorkfed.org. The reference rate data and related information used in this study is subject to the Terms of Use posted at newyorkfed.org. The New York Fed is not responsible for publication of the TGCR, BGCR, SOFR and indicative SOFR data by Zirun Nie, does not sanction or endorse any particular republication, and has no liability for your use. Zirun Nie is not affiliated with the New York Fed. The New York Fed does not sanction, endorse, or recommend any products or services offered by Zirun Nie.
+
+Terms and source identifiers
+https://www.newyorkfed.org/privacy/termsofuse
+https://www.newyorkfed.org/markets/reference-rates/additional-information-about-reference-rates
+https://www.newyorkfed.org/markets/opolicy/operating_policy_241126
+https://www.newyorkfed.org/markets/reference-rates/request-for-public-comment-on-proposed-modifications-to-sofr-methodology
+
+Bank of New York Mellon, New York Fed Staff Calculations, Office of Financial Research
+
+rates.csv combines extracts, changes dates and rate units, and joins the
+indicative workbook. The indicative series is a simulation, not an official
+fixing. The official source URLs, dates, workbook titles and SHA-256 hashes
+are in sources.json. Reference data are supplied under the same permissions,
+conditions and restrictions as the source. The scenarios, bounds, test
+portfolios, program outputs and all modifications are the researcher's own.
+
+The Secured Overnight Financing Rate (SOFR) Data and Broad General Collateral Rate (BGCR) Data are calculated using data provided under a license granted to the New York Fed by DTCC Solutions LLC (“Solutions”), an affiliate of The Depository Trust & Clearing Corporation. Solutions, its affiliates, and third parties from which they obtained data have no liability for the content of this material.

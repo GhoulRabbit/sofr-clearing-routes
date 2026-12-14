@@ -1,0 +1,63 @@
+New York Fed data, modified. See NOTICE.txt for terms and credits.
+Integer lots: triples/release types/weak pair tests 3375 308 896
+Current methodology 502 2024-11-22 2026-11-30
+Lot check. Joint optimum at 0.2 and 0.3 billion: 266 502
+Minimum V, B, V-B, V/2-B, USD bn 2136 767 1339 337/2
+B/V range 0.32821 0.43203
+Down n 502 min/median/max/mean 0.000 2.000 7.000 2.022
+Up n 502 min/median/max/mean 2.000 6.000 17.000 5.934
+Independent n 502 min/median/max/mean 2.000 8.000 20.000 7.956
+Common n 502 min/median/max/mean 2.000 7.000 19.000 7.651
+Flat lower endpoint 8
+Marginal improvements on quartiles 5 0
+Spread reduction (retained) [(0, 351), (1, 150), (3, 1)]
+Spread reduction (all, 750) [(0, 497), (1, 5)]
+Year 2024 n 26 incompatible 16
+Year 2025 n 249 incompatible 40
+Year 2026 n 227 incompatible 95
+Min BGCR inside, printed n 151 min/median/max/mean 163.770 292.800 331.200 276.884
+Min BGCR inside, relaxed n 151 min/median/max/mean 162.900 291.930 330.330 276.014
+Cross interval, marginal n 5 min/median/max/mean 193.710 266.700 267.625 252.209
+Cross interval, joint n 153 min/median/max/mean 151.470 260.160 303.600 246.317
+First allowed switch thresholds, USD bn
+3115/6 2025-04-17 431
+18665/36 2025-04-17 431
+All-source experiment. USD bn, printed then cells.
+500 0 0 151 0 0 151
+550 11 0 140 11 0 140
+600 38 0 113 40 0 111
+650 92 1 60 92 1 60
+700 127 1 25 127 1 25
+750 148 2 5 148 2 5
+Dec 26 example, $500bn then $750bn (453, 450, 450, 470, 453, 470, 453, 470, 195360000, 194490000) (453, 450, 450, 470, 453, 470, 450, 470)
+All current certificates, two-point entry and neutral witnesses passed.
+2025 window. Dates with incompatible extremes 40
+Coupons in bp, baseline/low/high/joint low 439.215890 437.122936 445.674173 437.267869
+USD for $10bn, independent/common/excess 8551237.01 8406303.50 144933.51
+daily.csv 514f1882ccd788497dd9cdb0072342d31215e1d42694d3340af33322b0496f20
+thresholds.csv e8a71fc8915cff280c921df4f49fae34e25431303deb36f86f0d7750632ae479
+Historical overlap/usable 1216 1193 2020-01-10 2024-11-21
+Rows by volume change, columns: down, same, up
+-2 27 526 48
+-1 3 22 0
+0 1 22 0
+1 2 14 0
+2 75 453 0
+All n 1193 direction 108 1037 48
+Positive inf / zero excluded / sum / max (USD bn) 30 31 363/2 35/2
+Positive inf / zero excluded / sum / max (USD bn) 27 30 333/2 17
+Early n 508 direction 47 460 1
+Positive inf / zero excluded / sum / max (USD bn) 17 18 78 31/2
+Positive inf / zero excluded / sum / max (USD bn) 15 17 139/2 15
+Later n 685 direction 61 577 47
+Positive inf / zero excluded / sum / max (USD bn) 13 13 207/2 35/2
+Positive inf / zero excluded / sum / max (USD bn) 12 13 97 17
+Largest robust infimum ['2023-07-11', '2024-08-15']
+Smallest volume drop for a rate rise 40
+Min K-R (printed) 72
+Min distance to upper endpoint, all tested corners 79/8
+Upper endpoint (printed) n 1193 min/median/max/mean 11.167 56.500 388.750 87.821
+Upper endpoint (cell) n 1193 min/median/max/mean 12.500 57.833 390.083 89.154
+Strict interior, boundary, interpolation and zero tests passed.
+historical.csv dab7888cf123e4fa7097e310681f4803111b5ed711cf7645cf0b256e0b2ba94f
+All checks passed.

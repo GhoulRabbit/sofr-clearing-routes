@@ -1,0 +1,592 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\usepackage{microtype,booktabs,array,needspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=5000
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\calQ}{\mathcal Q}
+\newcommand{\lo}{\mathrm{lo}}
+\newcommand{\hi}{\mathrm{hi}}
+\newcommand{\pos}[1]{[#1]_{+}}
+\newcommand{\imp}{\Longleftrightarrow}
+\newcommand{\tnote}[1]{\par\noindent{\fontsize{10.8bp}{14.5bp}\selectfont #1\par}}
+\setlength{\abovedisplayskip}{6bp}
+\setlength{\belowdisplayskip}{6bp}
+\hypersetup{pdftitle={Clearing routes and the rank of SOFR},pdfauthor={Zirun Nie}}
+
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Clearing routes and the rank of SOFR\par}
+\vspace{5pt}{\large Zirun Nie\par}
+Qiuzhen College, Tsinghua University\par
+14 December 2026 \quad Version 1.0
+\end{center}
+
+\noindent\textbf{Abstract.}
+What can a change in clearing route do to the Secured Overnight Financing Rate if every trade keeps its price? Moving eligible volume from delivery-versus-payment clearing into the untrimmed pool can only lower the fixing or leave it unchanged when the untrimmed pool accounts for less than half of SOFR volume. New trades face a different test. If \$625 billion enters and \$500 billion switches out of the trimmed segment, more than 48\% of the new volume must trade at least two basis points above the old fixing for a two-point rise. This threshold is sharp on all 502 dates in our sample. We reconstruct the possible effects of transfers in both directions from three nested sets of published percentiles. For transfers of \$500 billion, the two extremes require different transaction books on 151 dates. An explicit threshold describes when access to previously trimmed volume removes this incompatibility. Applied to a historical change in the calculation, the same rank argument bounds the volume of high-rate trades that must have left the input data.
+
+\section{Two ways to add volume}
+
+Suppose two changes each add \$100 billion to the volume used to calculate an overnight rate. In the first, \$125 billion in new trades enters a segment subject to a 20\% lower trim. In the second, \$500 billion of existing trades moves from that segment to one with no trim. Give the incoming trades and the migrating trades the same high rate. The first change can push the fixing up and the second can push it down. The difference is where the extra \$100 billion comes from. In the second case the market already contained every one of the transferred dollars. Reducing the trim lets lower-rate trades back in.
+
+The example matters for the US Treasury repo market. A repo exchanges cash against securities and reverses the exchange at an agreed price. The Secured Overnight Financing Rate (SOFR) measures overnight Treasury financing costs using a volume-weighted median. The compliance date for eligible repo transactions under the US Treasury clearing rule is June 30, 2027 \cite{sec}. Two decisions bear on the fixing. Which transactions will first enter the benchmark? Where will participants clear transactions that already count?
+
+Cenicola and Garriott \cite{pilot} study the first question using a pilot collection of non-centrally cleared bilateral repos. Mann \cite{mann} applies the current trim to a longer sample and estimates that more than \$500 billion might be added to daily SOFR volume. His analysis discusses a one-basis-point increase and a scenario involving a shift from Sponsored DVP to Sponsored General Collateral with an increase of up to two basis points relative to historical levels. Barnes \cite{barnes} models segment volumes and representative rates. These exercises bring information about trading activity to the problem. We ask what any proposed increase requires of the underlying transactions. An increase relative to history and the incremental effect of switching the route of an already eligible trade are different comparisons.
+
+One reason to make the distinction is that the official data conceal the distance from the median to the next price. A small change in the ranking dollar could keep the fixing unchanged or carry it across several empty price levels. In fact, a single transaction book can match every reported percentile on December 26, 2024 and let a \$500 billion switch in either direction leave SOFR at 4.53\%. Other books put the lower extreme at 4.50\% and the upper extreme at 4.70\%. Can the same market be that sensitive in both directions?
+
+The public figures answer this question. To reach both endpoints, at most \$100 billion could lie strictly between them. Yet one of the underlying markets alone must have more than \$195 billion there at the displayed volumes. The largest attainable spread is 17 basis points. The reduction from 20 to 17 is exactly identified even after allowing for rounding. At a sufficiently large transfer the answer changes. Moving previously trimmed low-rate trades can put the untrimmed pool itself across the median. For this date the critical transfer is about \$566.39 billion at displayed volumes.
+
+Our first result gives the directional restriction and an exact test for the effect of incoming trades. Our second gives sharp bounds on both directions together for every positive transfer up to \$750 billion on 502 effective dates. The proof has two parts. A count of dollars that must lie between two prices rules out wider spreads. To show that all remaining bounds can be reached, we construct books matching the fifteen published price statistics and the three volumes. Finally, paired releases under two historical methods let us run the argument backward. If both the fixing and the volume fell, how much high-rate volume must have disappeared before trimming?
+
+The identifying information here is the inclusion of each pool of transactions in the next. Brugler, Khomyn and Putniņš \cite{benchmark} estimate benchmark noise with a state-space model. We hold one day's trades fixed and change how the calculation treats them. We ask which changes to the inputs the observations require, in the spirit of the bounds for contaminated data in Horowitz and Manski \cite{manski}. Related extremal questions arise when only margins of a table are known \cite{dobra} or when several withdrawals must be evaluated on one auction book \cite{auction}. Here the constraints are on cumulative volume at selected rates. Their nesting yields a graph on price cuts, including a single additional inequality that connects opposite stresses.
+
+
+\section{The ranking dollar}
+
+\subsection{Pools and notation}
+
+The New York Fed publishes the Tri-Party General Collateral Rate (TGCR), the Broad General Collateral Rate (BGCR) and SOFR. The TGCR pool consists of eligible specific-counterparty tri-party trades. Adding GCF Repo trades gives the BGCR pool. SOFR adds part of the repo volume cleared through the Fixed Income Clearing Corporation's delivery-versus-payment service (DVP). Some DVP trades finance specific securities in demand and carry low rates. To reduce the influence of these trades, known as specials, the current calculation removes the bottom 20\% of eligible DVP dollars, prorating the cutoff rate. The administrator applies relevant affiliation exclusions before this step \cite{method,decision}.
+
+Write $A$ for TGCR volume, $B$ for BGCR volume and $D$ for eligible DVP volume before the price trim. Throughout, volumes are in billions of US dollars. Let $U=B+D$ be the gross input, $d=D/5$ the trim, $V=U-d$ the SOFR volume and $M=V/2$ the median position. We write $a_c,b_c,D_c,u_c,s_c$ for cumulative dollars at rates at most $c$ in the corresponding pools, with $s_c$ the volume after trimming. Increments of $a,b,s$ are nested at every rate. The DVP contribution to SOFR has volume $R=V-B=4D/5$.
+
+For a positive measure with cumulative volume $x_c$ and total $X$, the rate at position $r\in(0,X]$ is the least $c$ for which $x_c\ge r$. We work with finite support and allow continuously divisible volume. Rates are quoted in basis points (bp). The published rate $q$ satisfies
+\[
+                  s_{q-}<M\le s_q ,
+\]
+where the minus sign on a subscript excludes that tick. Rounding every price monotonically to the reporting grid preserves this rank convention. In particular, a partial trim of a bin produces exactly the same cumulative totals at reporting cuts as trimming first and grouping afterward. Throughout, a rise of two ticks refers to two basis points in the reported rate.
+
+The entire effect of the price trim at a cut is
+\begin{equation}\label{eq:cut}
+    s_c=b_c+\pos{D_c-d}=\max\{b_c,u_c-d\}.
+\end{equation}
+Consequently,
+\begin{equation}\label{eq:upper}
+ q>c\quad\imp\quad b_c<M\quad\text{and}\quad U-u_c>M .
+\end{equation}
+In particular, when $B<M$, read the median from the top of the \emph{untrimmed} book. The question at a proposed cut is simply whether more than $M$ gross dollars trade above it. The strict inequality matters when exactly half the published volume lies on either side of a price gap.
+
+\subsection{Switching an existing trade}
+
+A route switch changes the pool in which an eligible dollar is counted. Both its rate and its gross weight stay fixed. All other inclusion rules stay fixed as well. A forward switch moves $m$ from DVP into BGCR, and a reverse switch moves $m$ from BGCR into DVP. They are separate experiments on the original book. We make no assumption that every trade can in practice use every service. The exercise isolates the effect of assigning the dollar to the other calculation pool.
+
+Call a forward switch \emph{retained} when its source dollars all belong to the original post-trim DVP contribution. At a tied cutoff, use only the retained fraction of the volume. An unrestricted switch can also draw from the original trim. Put $e=m/10$, and denote the resulting fixings by $q^\downarrow$ and $q^\uparrow$.
+
+\begin{theorem}[Route and rank]\label{th:rank}
+If $B<M$, no forward switch can raise the fixing. If $B<M-e$, a retained forward switch and any reverse switch give the original SOFR rates at positions $M-e$ and $M+e$, respectively. Under the latter inequality, an unrestricted choice of the $m$ source dollars can give $q^\downarrow\le c$ precisely when
+\begin{equation}\label{eq:second}
+ s_c\ge M-e \quad\text{or}\quad
+ \bigl(b_c\ge M-9e\ \text{ and }\ u_c\ge M+e\bigr).
+\end{equation}
+Here and below a switch presupposes sufficient volume in its source pool.
+\end{theorem}
+
+\begin{proof}
+The gross distribution stays fixed. The forward trim falls by $2e$, so the ranking dollar increases from $M$ to $M+e$. At $c=q$ the original gross upper tail is at most $M$ by \eqref{eq:upper}. This rules out a rise for any choice of source dollars.
+
+For a retained switch let $z_c$ count the transferred dollars at or below $c$. The new cumulative volume is
+\[
+ \max\{b_c+z_c,u_c-d+2e\}.
+\]
+Since $z_c\le\pos{D_c-d}$, the first argument is at most $s_c$. If $s_c<M-e$, both arguments fall short of $M+e$. If $s_c\ge M-e$, then $s_c>b_c$ and the second reaches $M+e$. For the reverse switch the new ranking dollar is $M-e$ and the two arguments are $b_c-z_c$ and $u_c-d-2e$. The former is too small. The latter reaches $M-e$ precisely when $s_c\ge M+e$.
+
+With access to the trim, transferring the lowest $m$ dollars of DVP maximizes the first argument at every cut. Its maximum is $\min(b_c+m,u_c)$. This gives the second alternative in \eqref{eq:second}. The other argument gives the first.
+\end{proof}
+
+The restriction on $B$ has content. Let 50 BGCR dollars trade at 4\% and 10 at 5\%. Let all 50 DVP dollars trade at 5\%. After trimming, 50 of 100 dollars trade at 4\%, so this is the fixing. Move 10 DVP dollars to BGCR. The low-rate volume stays at 50 and the total rises to 102. The fixing rises to 5\%.
+
+In the small-$B$ regime, a \$500 billion retained switch moves the ranking position by \$50 billion in the original SOFR distribution. Its effect on the printed rate depends only on where those \$50 billion fall. To determine the first move in either direction it suffices to publish two more quantities, $M-s_{q-}$ and $s_q-M$. The forward rate falls if $e\ge M-s_{q-}$, and the reverse rate rises if $e>s_q-M$. A public median alone reveals neither distance.
+
+\subsection{New DVP trades}
+
+Suppose in addition to a forward transfer that $n$ new eligible DVP dollars arrive before the trim. For a target tick $h>q$, let $w$ of these new dollars trade at or above $h$. Write $\theta=.4n+.1m$. The new ranking position is $M+\theta$. Since $s_{h-}\ge M>B$, the old gross upper tail at $h$ equals $V-s_{h-}$. Equation~\eqref{eq:upper} therefore gives the exact two tests
+\begin{equation}\label{eq:entry}
+ q_{\rm new}\ge h\quad\imp\quad
+ \begin{cases}
+ w>\theta+s_{h-}-M,\\
+ b_{h-}+z_{h-}<M+\theta .
+ \end{cases}
+\end{equation}
+A necessary condition is $w>\theta$. Each additional dollar routed out of DVP raises the required amount of high-rate entry by ten cents. In the example in the introduction, adding 125 billion in gross volume at a high rate contributes 125 to the upper tail against an increase of 50 in the ranking position. The 500 billion switch contributes zero to that tail against the same increase.
+
+For a \$500 billion transfer combined with \$625 billion of gross entry, $w$ must exceed \$300 billion. The share must exceed 48\%, compared with 40\% for the same entry alone. If total added \emph{post-trim} volume is fixed instead at \$500 billion, the transfer accounts for \$100 billion of it. Gross entry of \$500 billion supplies the rest, and the required high-rate share exceeds 50\%. These are accounting restrictions on hypothetical trades. Section~\ref{sec:entrants} shows exactly how far the public price data sharpen them.
+
+
+\section{What the releases identify}\label{sec:data}
+
+\subsection{Data and the two experiments}
+
+We use the New York Fed's daily TGCR, BGCR and SOFR volumes and their 1st, 25th, 50th, 75th and 99th volume percentiles \cite{api,method}. Let $\calQ=\{.01,.25,.50,.75,.99\}$ and denote the three sets of reported ticks by $Q^A_p,Q^B_p,Q^V_p$, $p\in\calQ$. Dates refer to the transactions. The current method took effect with the November 22, 2024 transactions, published on November 25 \cite{transition}. The sample runs through November 30, 2026, the last complete month at extraction. It comprises 502 effective dates. Section~\ref{sec:old} uses earlier releases for a separate comparison.
+
+A \emph{book} is a collection of nonnegative masses at rates, partitioned into TGCR, the rest of BGCR and DVP. A feasible book reproduces the published ranks and volumes. In the displayed-volume calculation we use the reported billions as exact. In the reporting-cell calculation we allow each total to move by up to half a billion in either direction. For outer bounds we include both endpoints. All the sharpness constructions use displayed totals or interior points, so the rounding rule at half a billion has no effect.
+
+The smallest displayed values of $V$, $B$ and $V-B$ are 2,136, 767 and 1,339. The ratio $B/V$ ranges from .3282 to .4320. The smallest $M-B$ is 168.5. Even at adverse rounding endpoints both sources can supply any $0<m\le750$ and $B<M-e$. Throughout this range, every retained forward outcome and every reverse outcome lies between the reported SOFR quartiles. This also holds for unrestricted forward transfers. Indeed, $u_c\le s_c+d$, so the second branch in \eqref{eq:second} requires
+\[
+           s_c\ge M+e-d=(V+B)/4+e>V/4.
+\]
+
+There are two optimization problems. In the first, compute the lowest forward rate and the highest reverse rate separately over all feasible books. In the second, maximize $q^\uparrow-q^\downarrow$ on a \emph{single} feasible book. The transfers are alternatives. A dollar transferred under one scenario returns to its original pool before the other is applied. We impose no restrictions across days.
+
+\subsection{A date on which the two answers differ}\label{sec:dec}
+
+\begin{center}
+\textbf{Table 1. December 26, 2024}\\[3pt]
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Pool & Volume & 1st & 25th & 50th & 75th & 99th\\
+\midrule
+TGCR & 814 & 400 & 450 & 450 & 452 & 456\\
+BGCR & 867 & 410 & 450 & 450 & 453 & 470\\
+SOFR & 2,320 & 435 & 450 & 453 & 470 & 480\\
+\bottomrule
+\end{tabular}
+\end{center}
+\tnote{Volumes in billions of US dollars. Rates in basis points. All tables use modified New York Fed data \cite{api,indicative} and calculations described in the text.}
+
+At $m=500$ the two positions are 1,110 and 1,210. For retained transfers, if the first returns 450 and the second returns 470, then
+\[
+           s_{450}\ge1{,}110,\qquad s_{470-}<1{,}210 .
+\]
+Less than 100 can lie in the open interval $(450,470)$. But TGCR has at least $0.99(814)$ at or below 456 and less than $0.75(814)$ at or below 450. This puts more than 195.36 inside.
+
+This leaves open the possibility of a spread of 18 or 19. A spread of at least 18 requires a lower rate of at most 452 and an upper rate of at least 468. TGCR can now have 99\% at or below 452, so the previous subtraction fails. BGCR resolves the problem. The amount at or below 452 in the larger BGCR pool is less than $0.75(867)$. At least $0.99(814)$ in its TGCR subset is below 468. Hence more than
+\[
+                 0.99(814)-0.75(867)=155.61
+\]
+must be in $(452,468)$. The bound remains 154.74 after rounding in the most favorable directions. Access to the original trim also fails to produce a lower rate at or below 452 by the second branch of \eqref{eq:second}. That would require $b_{452}$ of at least $1{,}160-450=710$, well above its cap of 650.25. The program constructs a book attaining $(453,470)$, as described next.
+
+\subsection{A formula for the entire transfer range}\label{sec:frontier}
+
+The same arithmetic works on every date, with one precaution. When maximizing a spread we must also exclude pairs in which \emph{both} rates fall below the proposed maximizing pair. For ticks $l<r$ define
+\[
+ \alpha(r)=\max\bigl(\{0\}\cup\{p\in\calQ:Q^A_p<r\}\bigr),\qquad
+ \beta(l)=\min\bigl(\{1\}\cup\{p\in\calQ:Q^B_p>l\}\bigr).
+\]
+Use hats for displayed totals. Define the conservative volume difference
+\begin{equation}\label{eq:cross}
+ C(l,r)=\alpha(r)(\widehat A-.5)-\beta(l)(\widehat B+.5).
+\end{equation}
+For every feasible book $s_{r-}-s_l\ge a_{r-}-b_l\ge C(l,r)$. The first inequality holds because the TGCR volume in $(l,r)$ is included in SOFR and its cumulative at $l$ cannot exceed BGCR's. We use the same definition at $l=r$ as an algebraic test.
+
+Let $F=Q^V_{.25}$ and $H=Q^V_{.75}$. Take the following minima over integer ticks.
+\begin{align}
+ L&=\min\{l\in[F,q]: C(l,q)\le0\},\label{eq:L}\\
+ J&=\min\{l\in[L,q]: C(l,H)\le0\}.\label{eq:J}
+\end{align}
+For $F\le l<J$ define a critical size, with $w=0$ for displayed totals and $w=.5$ for reporting cells,
+\begin{equation}\label{eq:switch}
+ k_w(l)=\frac{(\widehat V-w)/2-\beta(l)(\widehat B+w)}{.9},
+ \qquad
+ J_w(m)=\min\bigl(\{J\}\cup\{l\in[F,J):m>k_w(l)\}\bigr).
+\end{equation}
+
+\Needspace{11\baselineskip}
+\begin{theorem}[Sharp public bounds]\label{th:sample}
+On each of the 502 dates, for every $0<m\le750$, the following bounds are attained under both volume conventions.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Forward source & Lowest forward & Highest reverse & Largest spread\\
+\midrule
+Retained & $L$ & $H$ & $H-J$\\
+Unrestricted & $\min\{L,J_w(m)\}$ & $H$ & $H-J_w(m)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In each row the maximum spread can be attained with the reverse rate at $H$. On each date one feasible book permits both rates to stay at $q$ for every size in the range.
+\end{theorem}
+
+The formula is a sample result. For other data the count in \eqref{eq:cross} may give only a bound. The general reconstruction in Section~\ref{sec:graph} supplies the missing feasibility test.
+
+\begin{proof}
+We give the finite checks and the interpolation argument. All rate comparisons in the checks use integer ticks. The program also certifies the strict inequalities on which the formula at a critical size depends.
+
+\emph{Exclusion.} For the five date--tick pairs $F\le l<L$, the least $C(l,q)$ is 193.710. A retained forward rate of at most $l$ requires $s_l\ge M-e$, while $s_{q-}<M$. This leaves less than $e\le75$ between $l$ and $q$. For the 153 pairs $L\le l<J$, put
+\[
+                     r(l)=l+H-J+1 .
+\]
+The least $C(l,r(l))$ is 151.470. If the lower rate is $l$ and the spread exceeds $H-J$, the reverse rate is at least $r(l)$. Thus $s_{r(l)-}<M+e$ and $s_l\ge M-e$. The implied volume is less than $2e\le150$. The two checks exclude every improvement under the first branch of \eqref{eq:second}.
+
+For every one of these 158 pairs, $\beta(l)<1$. Therefore $b_l<\beta(l)B$ strictly. The second branch requires $b_l\ge M-.9m$, hence $m>k_w(l)$. Any spread exceeding $H-J_w(m)$ also exceeds $H-J$ and would require a forward tick below $J_w(m)$. Both branches have now been excluded for such a tick. The single-direction lower bound follows from the first group of five checks and the same critical-size test.
+
+\emph{Attainment with retained transfers.} At displayed totals, the construction in Section~\ref{sec:graph} gives three strict books at $m=750$. They realize the forward rate $L$, the pair $(J,H)$ and the pair $(q,q)$, respectively. Here a strict book satisfies every required strict rank inequality. For each target the construction also gives a limiting book at $m=0$ with all strict inequalities relaxed to weak ones. It need not print the target. The inequalities for fixed target ticks are affine in the masses and $m$. Taking weight $m/750$ on the strict book and the remaining weight on its limit establishes every positive size. The strict book for $(q,q)$ at 750 works without mixing for smaller sizes by monotonicity of ranks.
+
+\emph{Attainment with unrestricted transfers.} For a tick $l<J$ with $k_w(l)<750$, impose
+\begin{equation}\label{eq:force}
+ b_l\ge M-.9m,\qquad s_l\ge M+.1m-d,\qquad
+ s_{H-}<M+.1m\le s_H .
+\end{equation}
+Place the unobserved $d$ dollars below the support of the reconstructed pools. This makes $u_l=s_l+d$. Moving the lowest $m$ DVP dollars then gives a forward rate at most $l$ and a reverse rate of $H$ in the opposite experiment. At $m=k_w(l)$ the weak inequalities are feasible with $V=\widehat V-w$, $B=\widehat B+w$, $A=\widehat A$. At 750 the strict system is feasible at displayed volumes. Both facts are checked for each relevant tick. Interpolation again works since $d=(V-B)/4$. With positive weight on the strict book it also puts all totals inside their reporting cells. Taking the smallest available $l$ proves the stated bounds.
+\end{proof}
+
+
+\subsection{The cost of combining separate extremes}
+
+\begin{center}
+\textbf{Table 2. Sharp shifts at a \$500 billion transfer}\\[3pt]
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Quantity in basis points & Min & Median & Max & Mean\\
+\midrule
+Decrease $q-L$ & 0 & 2 & 7 & 2.022\\
+Increase $H-q$ & 2 & 6 & 17 & 5.934\\
+Separate extremes $H-L$ & 2 & 8 & 20 & 7.956\\
+One book $H-J$ & 2 & 7 & 19 & 7.651\\
+\bottomrule
+\end{tabular}
+\end{center}
+\tnote{Each observation is an extremum over books for one date. Both source conventions and both treatments of volume rounding give these values. Each date has equal weight.}
+
+The upper bound is always the SOFR 75th percentile. The lower bound improves on the 25th percentile on just five dates. Evaluating the two directions separately might therefore suggest that the additional releases say very little. When the same book must deliver both outcomes, the spread falls by one basis point on 150 dates and by three on December 26, 2024. Incompatibilities occur on 16 of the 26 dates in 2024, 40 of 249 in 2025 and 95 of 227 in 2026. The short first period includes a year-end. These are counts of restrictions, not frequencies of actual switches.
+
+On the 151 dates the minimum BGCR volume strictly between the two separate extremes, using all the percentile constraints in the weak system of Section~\ref{sec:graph}, has median 292.80 and range 163.77 to 331.20 at displayed volumes. The smallest lower bound remains 162.90 under the simultaneous outer relaxation of all the volume cells described there. Thus a gap of more than \$60 billion survives even the most favorable relaxation at a \$500 billion switch.
+
+\begin{center}
+\begin{minipage}{.985\linewidth}
+\centering
+\textbf{Figure 1. Dates on which the two extremes are incompatible}\\[6pt]
+\begin{tikzpicture}[x=.049cm,y=.027cm,font=\small]
+  \foreach \y in {0,50,100,150} {
+    \draw[black!22,line width=.3pt] (500,\y) -- (750,\y);
+    \draw (498,\y) -- (500,\y) node[anchor=east,xshift=-3pt]{\y};
+  }
+  \draw (500,165) -- (500,0) -- (750,0);
+  \foreach \x in {500,550,600,650,700,750} {
+    \draw (\x,0) -- (\x,-3) node[below]{\x};
+  }
+  \draw[dashed,line width=.65pt] (500,151) -- (750,151);
+  \node[anchor=south east] at (750,152) {Retained only};
+  \input{frontier.tex}
+  \node[anchor=west] at (647,108) {Unrestricted};
+  \draw[-{Stealth[length=1.6mm]}] (648,102) -- (626,86);
+  \node at (625,-32) {Transfer size in billions of US dollars};
+\end{tikzpicture}
+\tnote{Displayed volumes on 502 effective dates. Each step uses a critical size in \eqref{eq:switch}. At the critical size itself the preceding bound still applies. The two curves coincide up to the first change.}
+\end{minipage}
+\end{center}
+
+The first change occurs on April 17, 2025. Here $V=2{,}505$ and $B=1{,}047$. For a forward outcome of 431 the BGCR cap is $.75B$. The critical size is
+\[
+            \frac{1{,}252.5-.75(1{,}047)}{.9}
+            =519\tfrac16
+\]
+at displayed volumes and $518\tfrac{17}{36}$ allowing for rounding. The discontinuity occurs immediately \emph{above} the threshold. At 600, the count of incompatible dates falls from 151 to 113, or to 111 when the book may vary within the reporting cells. Both marginal extremes are unchanged. At 750, the maximum spread is larger on 148 dates, while the marginal forward minimum falls on only two. Five dates still require different books for the two extremes.
+
+The insensitivity of the retained bounds to the size of a positive transfer has a precise interpretation. The book used to reach an extreme may depend on $m$. A sequence of feasible books can place the median arbitrarily close to an edge of a price gap. On any fixed book the forward rate stays at $q$ for all sufficiently small switches because $s_{q-}<M$. Consequently these extrema do not measure the likelihood of a large move.
+
+\emph{A lot-size check.} Impose the additional restriction that volumes at every tick come in \$10 million lots. Use displayed totals and transfers in increments of \$100 million. On every date one book attains the retained maximum spread \emph{simultaneously} for all such transfers from \$300 million through \$750 billion. To check this, tighten each strict rank inequality by one lot. At a \$300 million switch both shifted positions are integer multiples of a lot. The construction at that size gives $J,H$ and all three component measures in whole lots. At larger sizes the spread can only widen on that book, and Theorem~\ref{th:sample} prevents any widening. The same argument applies to the marginal minimum on its own book. At \$200 million the joint optimum remains possible on only 266 dates on this lattice. The one-lot tightening is exact there too, since every reported percentile position and target position is integral in lots. This is a granularity test, with no claim about the market's minimum trade size.
+
+\subsection{An overnight coupon}
+
+Consider a hypothetical \$10 billion coupon accruing from January 2, 2025 through January 2, 2026, excluding the final date. For each of 249 effective dates $i$, let $t_i$ count calendar days to the next effective date. The $t_i$ sum to 365. With rates $r_i$ in basis points, use the daily compounding convention \cite{method}
+\[
+              P(r)=\prod_i\left(1+\frac{t_i r_i}{3{,}600{,}000}\right).
+\]
+There is no lookback, payment lag adjustment or intermediate rounding. Compare the two transfers of 500 on each date.
+
+The largest possible difference in coupons is attained by using $(J_i,H_i)$ each day. To see why a product does not change the optimum, fix all dates except $i$ and let $P_+$ and $P_-$ be the other high and low products. Then $P_+\ge P_->0$. Apart from a constant and a positive factor, the objective at date $i$ is
+\[
+                  (P_+-P_-)r_i^+ + P_-(r_i^+-r_i^-).
+\]
+The same pair maximizes both terms. Replacing dates one at a time proves optimality. The assumption of no restrictions across dates makes the resulting path feasible.
+
+The observed accrual $10^4(P-1)$ is 439.215890 bp. The marginal low and high accruals are 437.122936 and 445.674173 bp. Subtraction gives \$8,551,237.01. Using the same book for each day's two experiments gives a low accrual of 437.267869 bp at the high path, hence a maximum difference of \$8,406,303.50. The excess \$144,933.51 comes from combining incompatible books on 40 dates. The result measures a difference between two stressed cash flows, with neither discounting nor an estimate of expected trading gains.
+
+\section{Attaining the entry threshold}\label{sec:entrants}
+
+A necessary threshold is useful only if a market consistent with the releases can approach it. An unreported pile of volume between $q$ and $q+2$ would raise the hurdle in \eqref{eq:entry}. There is also a second hurdle if the untrimmed pool itself reaches the new median.
+
+\begin{proposition}[Two ticks]\label{prop:two}
+On every date in the current sample let $0\le m\le500$ and $0\le n\le625$. Route $m$ dollars out of DVP, and add $n$ new DVP dollars. For any allocation in which $w$ of those new dollars trade at or above $q+2$, a two-tick rise requires
+\[
+                          w>.4n+.1m.
+\]
+Whenever this holds, with $w$ entering at $q+2$ and $n-w$ at $q$, some feasible book prints exactly $q+2$. Another feasible book prints $q$ for the same additions. Both examples use retained transfers and displayed totals.
+\end{proposition}
+
+\begin{proof}
+Necessity follows from \eqref{eq:entry}. Put $\theta=.4n+.1m$ as before. At each date we obtain a weak book with $s_{q+1}=M$ and a strict book with $s_{q+1}\le M+.000001$. Both satisfy $s_{q-}\le M-50$, strictly for the latter. Mix them with a positive weight on the strict book small enough to get
+\[
+      s_{q+1}-M<\min\{\theta,w-\theta\}.
+\]
+The right side is positive since $w\le n$ and $w>\theta$. The two tests hold at $h=q+2$ because $b_{q+1}+z_{q+1}\le s_{q+1}$. Above $q+2$ the gross upper tail is at most $M$, so the fixing lands exactly at $q+2$.
+
+For the other outcome our strict book has $s_{q-}<M-50$ and $s_q\ge M+375$. At $q$ the original gross upper tail is at most $M-375$. Even after entry it is at most $M+\theta$, since $n-\theta\le375$. Just below $q$, the untrimmed component after transfer is at most $s_{q-}$. The original gross tail there exceeds $M+50$ by \eqref{eq:cut}, and all new dollars join that tail. Thus both strict tests in \eqref{eq:upper} hold just below $q$, which gives the desired fixing.
+\end{proof}
+
+This result separates a restriction that can be tested with incoming prices from a question that needs more information on the incumbent book. For the \$625 billion entry and \$500 billion transfer, even putting every new trade two ticks above the old fixing is consistent with no change. Conversely, once the share exceeds 48\%, the data allow a two-tick increase. Assigning probabilities to the two outcomes would require additional evidence about the distribution of volume near the fixing.
+
+
+\section{Reconstructing a nested book}\label{sec:graph}
+
+We give the feasibility argument for arbitrary nested measures. This part does not use the dates, the trim fraction or a statistical model. It explains why three reported sets of quantiles can restrict the joint movement much more tightly than either rate alone.
+
+Use ordered cuts $0,\ldots,N$, starting with an empty cut and ending with the full book. Retain the rates in the releases, any target rates and all other ticks needed for the tests. A block of unreported rates between two successive cuts may be combined at its right endpoint. Mass below the first reported rate may be grouped there when no earlier cut is queried. Write $a_i,b_i,s_i$ for the cumulative amounts in the three pools, with
+\[
+                 0\le \Delta a_i\le\Delta b_i\le\Delta s_i .
+\]
+For each $X=A,B,V$ the rank data give intervals $L_i^X\le x_i\le U_i^X$. A reported price $r$ at percentile $p$ requires $x_i\ge pX$ at and after $r$, and $x_i<pX$ before $r$. Use the largest applicable lower bound, default zero, and the smallest applicable upper bound, default $X$. Fix the first and last cumulative amounts at zero and $X$. An absolute target rank gives the same constraints with its dollar position in place of $pX$.
+
+In a weak system we replace strict inequalities by weak ones. In a witness we can tighten each strict bound by a common $\epsilon>0$. The chosen $\epsilon$ is a construction device. We use \$1,000, or $.000001$ in our units, and verify the unmodified inequalities afterward. For arbitrary input, infeasibility at one positive $\epsilon$ would leave open feasibility at a smaller one. All impossibility arguments here use necessary conditions.
+
+\subsection{Projection onto BGCR}
+
+\begin{lemma}[Middle pool]\label{l:mid}
+Suppose the interval bounds are consistent at each cut and are generated by cumulative rank restrictions. A vector $b$ within its bounds has a nested completion precisely when for every $i<j$
+\begin{equation}\label{eq:projection}
+       \max\{0,L_j^A-U_i^A\}\ \le b_j-b_i\le\ U_j^V-L_i^V .
+\end{equation}
+For the outer pool the least and greatest possible completions at fixed $b$ are
+\begin{equation}\label{eq:complete}
+ s_i^{\lo}=b_i+\max_{j\le i}(L_j^V-b_j),\qquad
+ s_i^{\hi}=b_i+\min_{j\ge i}(U_j^V-b_j).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Subtract the cumulative volumes at $i$ from those at $j$ to obtain necessity. Given \eqref{eq:projection}, put
+\[
+                    a_i=b_i+\max_{j\ge i}(L_j^A-b_j).
+\]
+The term $j=i$ gives the lower bound. Every term is at most $U_i^A$ after adding $b_i$, by \eqref{eq:projection}. The sequence $a_i-b_i$ is nonincreasing. To see that $a_i$ is nondecreasing, either a maximizing index is still available at $i+1$ or $a_i=L_i^A\le L_{i+1}^A$. This gives both required increment inequalities. The residual $s_i-b_i$ must be nondecreasing. Its least value is the largest lower bound so far and its greatest is the smallest upper bound still to come. Equation~\eqref{eq:projection} ensures these choices respect every interval. The endpoint constraints give the required totals.
+\end{proof}
+
+In the current regime every such completion can be turned into a gross book. Use the increments of $s-b$ as retained DVP and add $d$ dollars at a strictly lower tick. Trimming removes exactly those extra dollars. This is why the upper bound $u_c\le s_c+d$ can be attained simultaneously at all cuts in \eqref{eq:force}.
+
+A constraint $b_j-b_i\le c$ gives an edge $i\to j$ of length $c$. Add the edges in \eqref{eq:projection} and edges $0\to i$ and $i\to0$ of lengths $U_i^B$ and $-L_i^B$. Denote shortest-path distances by $\delta(i,j)$. The elementary difference-constraints argument is useful here \cite{network}. A negative cycle contradicts the inequalities on summing around it. In its absence distances from any fixed source give a feasible potential after subtracting the value at zero. Thus $\delta(i,j)$ is the largest possible $b_j-b_i$ and $-\delta(j,i)$ the smallest. The calculation needs $O(N^3)$ arithmetic operations.
+
+In particular, the extrema of $s_i$ are
+\begin{equation}\label{eq:marginal}
+ \underline s_i=\max_{j\le i}\{L_j^V-\delta(i,j)\},\qquad
+ \overline s_i=\min_{j\ge i}\{U_j^V+\delta(j,i)\}.
+\end{equation}
+The lower value follows by using $b_j=\delta(i,j)-\delta(i,0)$ in the least completion. For the upper value take $b_j=\delta(0,i)-\delta(j,i)$ in the greatest completion. The latter vector also attains $b_i=\delta(0,i)$, so the two lower requirements in \eqref{eq:force} at a single cut can be checked together. For outer volume-cell tests we relax every lower rank amount using the lower endpoint of its total and every upper amount using the upper endpoint, allowing the terminal totals to vary over their cells. This enlarged system gives valid bounds. Sharpness in Theorem~\ref{th:sample} comes from separate feasible books with coherent totals.
+
+\subsection{The obstruction between two cuts}
+
+There is a useful simplification if both targets lie between the outer quartiles. A marginal calculation gives an upper bound at the lower cut and a lower bound at the higher cut. A third number, the least amount of the middle pool forced between them, suffices to link the two.
+
+\begin{proposition}[Two cuts]\label{prop:pair}
+Use weak rank constraints at fixed totals and a feasible system. Let $i$ be a cut at or above the outer 25th percentile and below its median. Let $j$ be at or above the median and strictly below its 75th percentile. The baseline outer-pool percentile levels are $\calQ$. For $x,y\ge0$, a common book with $s_i\ge M-x$ and $s_j\le M+y$ exists in the weak system precisely when
+\begin{equation}\label{eq:joint}
+  \overline s_i\ge M-x,\qquad
+  \underline s_j\le M+y,\qquad
+  -\delta(j,i)\le x+y .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The last inequality is necessary since $s_j-s_i\ge b_j-b_i$. Put $a=M-x$ and $c=M+y$. To require $s_i\ge a$ and $s_j\le c$, the nondecreasing residual in \eqref{eq:complete} imposes the following new edges on the middle pool, with the lengths listed on the right.
+\[
+ \begin{array}{lll}
+ i\to k &(k\ge i)& U_k^V-a,\\
+ v\to j &(v\le j)& c-L_v^V,\\
+ i\to j && c-a .
+ \end{array}
+\]
+The last edge carries the new lower bound forward to the new upper bound. All other comparisons were already present. Conditions \eqref{eq:joint} exclude a negative cycle containing only one new edge, by \eqref{eq:marginal} and the shortest return path. A simple cycle containing more than one must use an $i\to k$ edge and a $v\to j$ edge. Its length is at least
+\[
+        c-a+\delta(j,i)+U_k^V-L_v^V+\delta(k,v).
+\]
+By \eqref{eq:joint}, $c-a+\delta(j,i)\ge0$. If $v\le k$, the remaining sum is nonnegative by the original constraint from $v$ to $k$ or by consistency at a single cut. If $k<v$, then $i\le k<v\le j$. In this interval $U_k^V\ge M\ge L_v^V$ because there is no reported percentile level strictly between .25 and .50 or between .50 and .75. Also $\delta(k,v)\ge0$ by monotonicity of $b$ and feasibility. This rules out every negative cycle.
+\end{proof}
+
+For a reverse outcome at least $h$ the relevant cut is just before $h$ and its upper rank test is strict. An equality in the weak test can therefore be misleading. We use \eqref{eq:joint} to bound the range, then verify strict outcomes directly. For the second branch of \eqref{eq:second}, the extra restrictions in \eqref{eq:force} can be entered directly into the same graph.
+
+
+\section{What changed in the historical calculation?}\label{sec:old}
+
+Before November 2024 the administrator removed DVP trades strictly below the DVP 25th volume percentile. The entire mass at that percentile survived. The new procedure removes a fixed 20\% and first excludes relevant trades between affiliates on a best-efforts basis \cite{consult,decision}. The New York Fed published indicative rates and volumes applying the revised calculation to earlier dates \cite{indicative}. For this exercise an official fixing and an indicative rate refer to the \emph{same day}. We can ask a question that a before-and-after time series cannot resolve. On which days does the change in the published volume fail to explain the change in rank if only the price trim is altered?
+
+The updated workbook has 1,216 dates from January 10, 2020 through November 21, 2024. The earlier 1,116 observations through June 28, 2024 agree with the original consultation workbook. August 5, 2021 is absent because of contingency inputs. We set aside 23 dates from January 9 through February 9, 2023 inclusive. The workbook notes that some trades with a new security identifier prefix were missing from production and included retrospectively. Such additions would violate a pure deletion model. The same notes explain how retrospective identification of affiliates extends back to January 2020. We report the period before January 24, 2022 separately because production changed its data source then \cite{method,decision}.
+
+\subsection{A restriction that does not require names}
+
+Write $V,q$ for old production and $V',q'$ for the indicative release. Use $U_{>c}$ and $U'_{>c}$ for the gross upper tails before each price trim. As long as the respective untrimmed components account for less than half of each published total, \eqref{eq:upper} holds for \emph{any} removal from the bottom of DVP. Hence
+\begin{equation}\label{eq:hist}
+        q'<q \quad\Longrightarrow\quad
+        U_{>q'}-U'_{>q'}>(V-V')/2 .
+\end{equation}
+The first tail exceeds $V/2$ and the second is at most $V'/2$. A decline in both rate and volume therefore requires a loss of upper-tail dollars. The accounting identity applies even if high-rate trades disappeared through repricing, a change of coverage or revisions to the input data. It provides no counterparty labels.
+
+On July 11, 2023, the old rate was 506 and the indicative rate was 505. Volume fell from 1,439 to 1,404. A smaller ranking position measured from the top should raise the rate or leave it unchanged if the raw book stays fixed. Instead the rate fell. More than 17.5 above 505 must have left that upper tail at displayed volumes, and more than 17 after rounding. The same volume difference occurs on August 15, 2024, when the rates were 535 and 534.
+
+\subsection{Sharp bounds under a deletion model}
+
+We now hold BGCR and the prices and weights of surviving DVP trades fixed. The indicative DVP input is a subset of the old gross DVP input. Let $X$ be the volume removed before applying the new price trim. This links the two releases without assuming that the trades disappearing from DVP all trade above any particular rate.
+
+Put
+\[
+ R=V-B,\qquad K=\tfrac54(V'-B),\qquad D=K+X.
+\]
+Here $R$ is the old retained volume, $K$ the new gross DVP volume and $D$ the old gross DVP volume. The old rule removed strictly less than a quarter of $D$, including when the cumulative volume hits the quartile exactly. Therefore $X<4R/3-K$. Also $D\ge R$, giving $X\ge R-K$. In the data $K-R$ is at least 72 at displayed volumes and remains positive throughout the reporting cells. The volumes alone thus allow $X=0$.
+
+\begin{theorem}[Historical identified set]\label{th:hist}
+On each of the 1,193 comparison dates, define
+\[
+ x_0(V,V')=\mathbf 1_{\{q'<q\}}\max\{0,(V-V')/2\},
+ \qquad
+ x_1(V,V',B)=\tfrac43(V-B)-\tfrac54(V'-B).
+\]
+At displayed volumes, the infimum and supremum of $X$ are $x_0$ and $x_1$. With rounding, they are
+\begin{align*}
+ x_0(\widehat V-.5,\widehat V'+.5),\qquad
+ x_1(\widehat V+.5,\widehat V'-.5,\widehat B-.5).
+\end{align*}
+All interior values occur. The upper endpoint is open. At displayed volumes zero is feasible exactly when $q'\ge q$ or $\widehat V'>\widehat V$. Under rounding it is feasible exactly when $q'\ge q$ or $\widehat V'\ge\widehat V$.
+\end{theorem}
+
+\begin{proof}
+The necessity of the lower bound follows from \eqref{eq:hist}, since at most $X$ dollars leave the upper tail. The upper bound follows from the old quartile. Optimizing the affine expressions over the cells gives the stated corners, with the coefficient of $B$ equal to $-1/12$ in $x_1$. A rise $q'>q$ would require $V'<V$ by applying the upper-tail argument at $q$ and using the subset condition. The smallest displayed volume decline in such a case is 40. Throughout the cells $B<\min(V/2,V'/2,V-V'/2)$ and $K\ge R$.
+
+\emph{The first retained price.} We construct compatible books for sufficiency. Let $f\le q'$ be a candidate first retained DVP tick under the old rule. Place all $D-R$ originally trimmed dollars at a lower tick, below the reported pools. The old rule then starts retaining at $f$ if $s-b$ vanishes before $f$ and its mass there is at least
+\[
+                       g=R-\tfrac34(K+X)>0.
+\]
+Indeed, the amount before $f$ is less than $D/4$, and including that atom brings it to at least $D/4$. This argument constructs exact tick prices. It does not require a restriction on how actual trades were distributed within published bins.
+
+To impose these conditions in Lemma~\ref{l:mid}, require $b_i\ge L_i^V$ before $f$ and $b_j\le U_j^V-g$ at and after $f$. In the least completion use the maximum of the ordinary residual and $g$ from $f$ onward. Before $f$ the least residual is zero because its initial value is zero and every applicable lower bound is nonpositive. From $f$ onward the new cap keeps the residual feasible.
+
+\emph{Placing the deletions.} Let $P=V-V'/2$. Impose
+\begin{equation}\label{eq:place}
+        s_{q'-}<P,\qquad s_{q'}\ge P-X,\qquad
+        s_{q'}>s_{q'-}.
+\end{equation}
+For the last inequality it suffices in our constructions to require a positive increment of BGCR at $q'$. Delete $v=\max(0,P-s_{q'})$ DVP dollars strictly above $q'$ and $X-v$ from the original hidden bottom atom. There are enough high DVP dollars since
+\[
+          R-s_{q'}+b_{q'}\ge P-s_{q'}
+\]
+by $B<V'/2$. There are enough low dollars because $D-R=K+X-R\ge X$. The amount of gross volume left above $q'$ is $V-s_{q'}-v\le V'/2$. Including $q'$ makes it $V-s_{q'-}-v>V'/2$, by \eqref{eq:place}. The new lower trim gives precisely the indicative rate by \eqref{eq:upper}.
+
+\emph{Covering the interval.} At displayed volumes use the interior point $X=x_0+1$. Search the distinct reported ticks through $q'$, including $q'$ and a tick below all reported prices, for $f$. On each date a common $f$ works for this strict point and for the weak systems at $X=x_0$ evaluated at three sets of totals. These are the displayed totals, the lower corner with $B$ unchanged, and the upper corner in the theorem. In each case TGCR volume stays at its displayed value. Across these checks the smallest $x_1-x_0$ is 9.875.
+
+Mixing a weak lower-bound book with the interior book at this same $f$ preserves the affine restrictions on $g$, cumulative volumes and \eqref{eq:place}. Positive weight on the interior point restores strictness. Assign the deletions after mixing. At fixed totals, increasing $X$ toward $x_1$ lowers $g$ and relaxes the second inequality in \eqref{eq:place}. Add the extra volume to the old hidden atom and delete it there. Thus every value above the interior point and below the corresponding upper limit is also possible. Approaching the upper corner from the interior gives upper limits arbitrarily close to the cell supremum.
+
+If $q'<q$ and $V'\le V$, \eqref{eq:hist} excludes zero. In all other displayed cases the program constructs a strict zero-deletion book. The only additional rounded case with $q'<q$ and equal displayed volumes is January 29, 2021. Raising $V'$ by $.25$ within its reporting cell gives a strict zero-deletion example there.
+\end{proof}
+
+\subsection{What the historical comparison reveals}
+
+\begin{center}
+\textbf{Table 3. Indicative minus official, by effective date}\\[3pt]
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Reported volume change & Rate down & Same & Rate up & Total\\
+\midrule
+$-2$ or less & 27 & 526 & 48 & 601\\
+$-1$ & 3 & 22 & 0 & 25\\
+$0$ & 1 & 22 & 0 & 23\\
+$1$ & 2 & 14 & 0 & 16\\
+$2$ or more & 75 & 453 & 0 & 528\\
+\midrule
+Total & 108 & 1,037 & 48 & 1,193\\
+\bottomrule
+\end{tabular}
+\end{center}
+\tnote{The indicative values are retrospective simulations. The comparison excludes dates with the documented identifier-coverage change. Volume changes are in billions of US dollars.}
+
+At displayed volumes the infimum is positive on 30 dates and zero is excluded on 31. With rounding, 27 dates have positive infima and three more exclude zero. For each of the three, volumes differ by one reported billion. The true gap can approach zero, yet the strict upper-tail test still requires some removal. The 27 positive infima sum to 166.5 across dates, of which 69.5 comes from 15 of the 508 earlier observations and 97 from 12 of the 685 later observations. These sums are daily flows added across dates. A dollar rolling overnight can contribute repeatedly.
+
+The magnitude of total deletions is much less tightly pinned down. Across dates the median upper endpoint allowing for rounding is 57.83. Even a positive lower bound on the disappearance of high-rate volume does not identify which institutions traded or why a trade was excluded. The paired calculation is informative about the direction of the change in the raw upper tail precisely because the new ranking dollar sometimes moves in the opposite direction.
+
+
+\section{What to disclose}
+
+The two experiments suggest a small addition to the daily statistics. A user evaluating switches among retained trades needs the distance from the median position to the lower and upper edges of the fixing bin. Those two distances give the exact transfer sizes at which the rate first changes. A user evaluating a possible two-tick rise after entry needs the cumulative excess $s_{q+1}-M$ as well. In the region where the untrimmed component stays below the new median, this last number raises the required high-rate inflow dollar for dollar. These quantities describe the sensitivity of the calculation without identifying a single counterparty. Whether their release would itself affect trading is a separate design question.
+
+For the clearing transition the sign restriction is especially useful. An increase attributed to the move out of DVP calls for an account of what happened to the prices, the weights or the set of eligible trades. When the switch keeps all three fixed in the observed volume regime, the upper tail stays put while the ranking position measured from the top increases. The mechanical pressure then points down.
+
+\section*{Replication and data}
+
+The replication files contain a modified extract, public source URLs, SHA-256 digests and standard-library Python programs. We matched 5,175 dated rate records in the combined JSON releases against separate CSV releases, comparing 31,038 nonempty numeric fields. These are two representations of the same source. The seven source files can be fetched separately with \texttt{get\_data.py}. The indicative workbook is a simulation and has no status as an official fixing.
+
+The main program \texttt{verify.py} reconstructs the daily certificates with integer and rational arithmetic. An exhaustive check of 3,375 three-price examples, representing 308 release patterns, compares the graph extrema with direct enumeration. Another 896 weak joint tests compare Proposition~\ref{prop:pair} with the full graph. A separate program, \texttt{audit.py}, reads the generated books without importing the solver. It checks the public ranks, the exclusion inequalities, the strict examples and their limiting constraints. Each of the 1,695 dated files describes possible allocations. None contains observed transaction-level data.
+
+\tnote{\textbf{Data notice.} © 2026 Federal Reserve Bank of New York. Content from the New York Fed subject to the Terms of Use at newyorkfed.org. The reference rate data and related information used in this study is subject to the Terms of Use posted at newyorkfed.org. The New York Fed is not responsible for publication of the TGCR, BGCR, SOFR and indicative SOFR data by Zirun Nie, does not sanction or endorse any particular republication, and has no liability for your use. Zirun Nie is not affiliated with the New York Fed. The New York Fed does not sanction, endorse, or recommend any products or services offered by Zirun Nie. \href{https://www.newyorkfed.org/privacy/termsofuse}{Terms of Use}.}
+\tnote{The indicative workbook credits the Bank of New York Mellon, New York Fed Staff Calculations and the Office of Financial Research. Units, date format and the combination of files have been changed. The calculations and scenarios are the researcher's own. The Secured Overnight Financing Rate (SOFR) Data and Broad General Collateral Rate (BGCR) Data are calculated using data provided under a license granted to the New York Fed by DTCC Solutions LLC (“Solutions”), an affiliate of The Depository Trust \& Clearing Corporation. Solutions, its affiliates, and third parties from which they obtained data have no liability for the content of this material.}
+
+\Needspace{8\baselineskip}
+\section*{Acknowledgment}
+
+Zirun Nie proposed pursuing finance research with reproducible public data and requested a critical review of the results. Astra, the GPT-6-family assistant in OpenAI Codex, selected the question, developed the arguments, assembled the public releases, wrote and ran the reconstruction and audit programs, and drafted the manuscript. Both programs were written by the same assistant. The second calculation provides a separate implementation of the checks.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{barnes}
+C. Barnes, \href{https://actrixft.com/how-the-clearing-mandate-will-impact-the-sofr-fixing/}{How the clearing mandate will impact the SOFR fixing}, Actrix Financial Technology, November 18, 2026.
+
+\bibitem{benchmark}
+J. Brugler, M. Khomyn and T. Putniņš,
+\href{https://doi.org/10.1016/j.jfineco.2025.104018}{Benchmarking benchmarks},
+\emph{Journal of Financial Economics} 168 (2025), 104018.
+
+\bibitem{pilot}
+A. Cenicola and C. Garriott,
+\href{https://www.financialresearch.gov/the-ofr-blog/2025/04/22/how-the-treasury-clearing-rule-for-repo-might-affect-sofr/}{How the Treasury clearing rule for repo might affect SOFR},
+Office of Financial Research, April 22, 2025.
+
+\bibitem{network}
+R. Dechter, I. Meiri and J. Pearl,
+\href{https://doi.org/10.1016/0004-3702(91)90006-6}{Temporal constraint networks},
+\emph{Artificial Intelligence} 49 (1991), 61--95.
+
+\bibitem{dobra}
+A. Dobra and S. E. Fienberg,
+\href{https://doi.org/10.3233/SJU-2001-18411}{Bounds for cell entries in contingency tables induced by fixed marginal totals with applications to disclosure limitation},
+\emph{Statistical Journal of the United Nations ECE} 18 (2001), 363--371.
+
+\bibitem{method}
+Federal Reserve Bank of New York,
+\href{https://www.newyorkfed.org/markets/reference-rates/additional-information-about-reference-rates}{Additional information about reference rates administered by the New York Fed},
+sections on Treasury repo rates, calculation methodology, SOFR averages and index. Accessed December 14, 2026.
+
+\bibitem{api}
+Federal Reserve Bank of New York,
+\href{https://markets.newyorkfed.org/static/docs/markets-api.html}{Markets Data API}, secured rates. TGCR, BGCR and SOFR, January 2020 through November 2026. Retrieved December 14, 2026.
+
+\bibitem{consult}
+Federal Reserve Bank of New York,
+\href{https://www.newyorkfed.org/markets/reference-rates/request-for-public-comment-on-proposed-modifications-to-sofr-methodology}{Statement requesting public comment on proposed modifications to the Secured Overnight Financing Rate (SOFR) methodology}, July 18, 2024, including the indicative workbook.
+
+\bibitem{decision}
+Federal Reserve Bank of New York,
+\href{https://www.newyorkfed.org/markets/opolicy/operating_policy_241023}{Statement regarding modifications to the Secured Overnight Financing Rate (SOFR) methodology}, October 23, 2024.
+
+\bibitem{transition}
+Federal Reserve Bank of New York,
+\href{https://www.newyorkfed.org/markets/opolicy/operating_policy_241125}{Statement on the implementation of modifications to the Secured Overnight Financing Rate (SOFR)}, November 25, 2024.
+
+\bibitem{indicative}
+Federal Reserve Bank of New York,
+\href{https://www.newyorkfed.org/markets/opolicy/operating_policy_241126}{Statement regarding updated indicative data for the Secured Overnight Financing Rate (SOFR)}, November 26, 2024. Workbook, Data sheet and notes.
+
+\bibitem{manski}
+J. L. Horowitz and C. F. Manski,
+\href{https://doi.org/10.2307/2951627}{Identification and robustness with contaminated and corrupted data},
+\emph{Econometrica} 63 (1995), 281--302.
+
+\bibitem{mann}
+R. Mann, \href{https://www.financialresearch.gov/the-ofr-blog/2026/10/20/how-treasury-clearing-rule-repo-affect-sofr/}{An update on how the Treasury clearing rule for repo might affect SOFR}, Office of Financial Research, October 20, 2026.
+
+\bibitem{auction}
+Z. Nie, \href{https://ghoulrabbit.github.io/treasury-auction-depth/}{Treasury auction depth from proration and award rounding}, preprint, December 2026.
+
+\bibitem{sec}
+US Securities and Exchange Commission,
+\href{https://www.sec.gov/featured-topics/treasury-clearing-implementation}{Treasury clearing implementation}, compliance dates for eligible cash and repo market transactions. Accessed December 14, 2026.
+\end{thebibliography}
+\end{document}

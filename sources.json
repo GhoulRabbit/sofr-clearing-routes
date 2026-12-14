@@ -1,0 +1,58 @@
+{
+  "retrieved_beijing": "2026-12-14",
+  "source": "Federal Reserve Bank of New York, Markets Data API and indicative workbooks",
+  "terms": "https://www.newyorkfed.org/privacy/termsofuse",
+  "notice": "© 2026 Federal Reserve Bank of New York. Content from the New York Fed subject to the Terms of Use at newyorkfed.org. The reference rate data and related information used in this study is subject to the Terms of Use posted at newyorkfed.org. The New York Fed is not responsible for publication of the TGCR, BGCR, SOFR and indicative SOFR data by Zirun Nie, does not sanction or endorse any particular republication, and has no liability for your use. Zirun Nie is not affiliated with the New York Fed. The New York Fed does not sanction, endorse, or recommend any products or services offered by Zirun Nie.",
+  "workbook_credits": "Bank of New York Mellon, New York Fed Staff Calculations, Office of Financial Research",
+  "workbooks": [
+    "Statement Regarding Updated Indicative Data for the Secured Overnight Financing Rate (SOFR)",
+    "Statement Requesting Public Comment on Proposed Modifications to the Secured Overnight Financing Rate (SOFR) Methodology"
+  ],
+  "units": "Derived table. Effective dates in ISO order. Volumes in USD billions. Rates in basis points. No gaps filled. Indicative series are simulations and are not official SOFR fixings.",
+  "checks": {
+    "production_dates": 1725,
+    "matched_release_rows": 5175,
+    "matched_numeric_fields": 31038,
+    "indicative_dates": 1216,
+    "early_matches": 1116,
+    "early_end": "2024-06-28"
+  },
+  "rates_sha256": "89eeebcab7ff817783d68e9fcebe744615e5f2919f71f5c79c05ac877cb3999b",
+  "files": {
+    "hist.json": {
+      "url": "https://markets.newyorkfed.org/api/rates/secured/all/search.json?startDate=2020-01-01&endDate=2024-11-21",
+      "bytes": 1077466,
+      "sha256": "920b37e0b351c27fee5cd1999902f7495a7a3ea5c69118e698ef1dfb536f6467"
+    },
+    "long.json": {
+      "url": "https://markets.newyorkfed.org/api/rates/secured/all/search.json?startDate=2024-11-22&endDate=2026-11-30",
+      "bytes": 446111,
+      "sha256": "140ea8c45360d270dbac08e00b8c0b433f7714a34ffe219994bd37c3167e3e03"
+    },
+    "indic.xlsx": {
+      "url": "https://www.newyorkfed.org/medialibrary/media/markets/historical-indicative-sofr-data-241125",
+      "bytes": 37428,
+      "sha256": "115d48001ab122e520951cf0c3136d5e4265492394de2929fac894dadf5714c4"
+    },
+    "early.xlsx": {
+      "url": "https://www.newyorkfed.org/medialibrary/media/markets/request-for-public-comment-indicative-sofr-data-240718",
+      "bytes": 39929,
+      "sha256": "5366d238cb38dabb604f877da2bb27bea80243e0e8cab4f7383463ebee1763e8"
+    },
+    "tgcr.csv": {
+      "url": "https://markets.newyorkfed.org/api/rates/secured/tgcr/search.csv?startDate=2020-01-01&endDate=2026-11-30",
+      "bytes": 97348,
+      "sha256": "a5ec91b532552d4a16d7b2d881449d4a829fd95c41f348f3c45cb75015d37385"
+    },
+    "bgcr.csv": {
+      "url": "https://markets.newyorkfed.org/api/rates/secured/bgcr/search.csv?startDate=2020-01-01&endDate=2026-11-30",
+      "bytes": 97364,
+      "sha256": "bd1b03232ce97bbcd88c2accd187c7a56419b0e9bafe21bca897bef6bb8017ca"
+    },
+    "sofr.csv": {
+      "url": "https://markets.newyorkfed.org/api/rates/secured/sofr/search.csv?startDate=2020-01-01&endDate=2026-11-30",
+      "bytes": 98245,
+      "sha256": "33115198fddf40922d80f4d743846d1684834e60c82cd145be40660063ea0666"
+    }
+  }
+}
