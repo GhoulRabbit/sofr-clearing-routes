@@ -28,7 +28,7 @@ Run `python verify.py` with Python 3.10 or later with its standard library. [Ver
 
 Zirun Nie proposed finance research with reproducible data. Astra, an OpenAI Codex assistant, selected the question, developed the arguments, gathered the public inputs, wrote and ran the reconstruction and audit programs and drafted the manuscript. This is a research preprint.
 
-PDF SHA-256 `d48068799675c2f92fe28b227d8ecb2b9d4e4399068dde12c0601e6142a3d63e`.
+PDF SHA-256 `a8ed952582db465b9a61ab12979e2e8278cd6f87520e09838b94eff0715065e0`.
 
 ## Citation
 

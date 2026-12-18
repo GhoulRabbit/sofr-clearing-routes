@@ -1,5 +1,5 @@
 \documentclass[12pt,a4paper]{article}
-\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
 \usepackage{microtype,booktabs,array,needspace}
 \usepackage{tikz}
@@ -7,13 +7,7 @@
 \usepackage[hidelinks,unicode]{hyperref}
 \setmainfont{Times New Roman}
 \setmathfont{texgyretermes-math.otf}
-\setlength{\parskip}{6bp}
-\setlength{\parindent}{1.15em}
 \setlength{\emergencystretch}{2em}
-\raggedbottom
-\widowpenalty=10000
-\clubpenalty=5000
-\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -27,15 +21,19 @@
 \setlength{\abovedisplayskip}{6bp}
 \setlength{\belowdisplayskip}{6bp}
 \hypersetup{pdftitle={Clearing routes and the rank of SOFR},pdfauthor={Zirun Nie}}
-
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \begin{document}
 \begin{center}
 {\fontsize{19bp}{23bp}\selectfont\bfseries Clearing routes and the rank of SOFR\par}
-\vspace{5pt}{\large Zirun Nie\par}
-Qiuzhen College, Tsinghua University\par
-14 December 2026 \quad Version 1.0
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 14 December 2026
 \end{center}
-
 \noindent\textbf{Abstract.}
 What can a change in clearing route do to the Secured Overnight Financing Rate if every trade keeps its price? Moving eligible volume from delivery-versus-payment clearing into the untrimmed pool can only lower the fixing or leave it unchanged when the untrimmed pool accounts for less than half of SOFR volume. New trades face a different test. If \$625 billion enters and \$500 billion switches out of the trimmed segment, more than 48\% of the new volume must trade at least two basis points above the old fixing for a two-point rise. This threshold is sharp on all 502 dates in our sample. We reconstruct the possible effects of transfers in both directions from three nested sets of published percentiles. For transfers of \$500 billion, the two extremes require different transaction books on 151 dates. An explicit threshold describes when access to previously trimmed volume removes this incompatibility. Applied to a historical change in the calculation, the same rank argument bounds the volume of high-rate trades that must have left the input data.
 
