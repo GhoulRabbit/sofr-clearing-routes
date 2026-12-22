@@ -4,13 +4,17 @@ Zirun Nie · Qiuzhen College, Tsinghua University · 14 December 2026 · Version
 
 [Paper (PDF)](paper.pdf) · [Paper page](https://ghoulrabbit.github.io/sofr-clearing-routes/) · [TeX source](paper.tex)
 
-## Can a change in clearing route raise SOFR at fixed trade prices?
+## Effects of clearing routes on SOFR at fixed prices
+
+Can a change in clearing route raise SOFR at fixed trade prices?
 
 When the untrimmed pool is less than half of SOFR volume, moving already eligible repo from DVP to the untrimmed pool at fixed rates can only lower the fixing or leave it unchanged. With $625 billion of new DVP volume and a $500 billion switch out, a two-basis-point rise requires more than 48% of entrants by volume at least two basis points above the old fixing. This condition is sharp in the public-data model on every date in the study.
 
 On 151 of 502 dates, the marginal extremes of two opposite $500 billion transfers require different transaction books. Critical sizes characterize the entire range through $750 billion. Paired historical releases on 1,193 dates place sharp bounds on changes in eligible DVP volume under a deletion model. The calculations explain mechanical effects and restrict possible stress outcomes. They assign no probabilities to trading behavior.
 
-## 交易价格不变，回购从 DVP 转到一般抵押品清算，会推高 SOFR 吗？
+## 交易价格固定时清算路径对 SOFR 的影响
+
+交易价格不变，回购从 DVP 转到一般抵押品清算，会推高 SOFR 吗？
 
 未截尾部分占 SOFR 成交量一半以下时，符合条件的回购等额、原价从 DVP 转入未截尾部分，定盘利率只会持平或下降。论文从纽约联储公开的三个市场的分位数还原可行交易账，同时约束两个相反方向的压力测试。另用 1,193 个交易日的新旧口径配对数据，研究在剔除部分交易的假设下，改变截尾以前最少需要剔除多少成交量。
 
@@ -26,7 +30,7 @@ Python reconstructs feasible books and checks upper and lower bounds. To save al
 
 Run `python verify.py` with Python 3.10 or later with its standard library. [Verification code](verify.py) · [Recorded output](verification.txt). To build the paper, run XeLaTeX twice on `paper.tex` with Times New Roman and TeX Gyre Termes Math installed.
 
-Zirun Nie proposed finance research with reproducible data. Astra, an OpenAI Codex assistant, selected the question, developed the arguments, gathered the public inputs, wrote and ran the reconstruction and audit programs and drafted the manuscript. This is a research preprint.
+I proposed finance research with reproducible data. Astra, an AI assistant from OpenAI, selected the question, developed the arguments, gathered the public inputs, wrote and ran the reconstruction and audit programs and drafted the manuscript. This is a research preprint.
 
 PDF SHA-256 `f2b3326175592a2de9603d5756c9de105b63acaf510b3107e9fe08d3be2d9c13`.
 
