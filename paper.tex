@@ -37,7 +37,7 @@
 \noindent\textbf{Abstract.}
 What can a change in clearing route do to the Secured Overnight Financing Rate if every trade keeps its price? Moving eligible volume from delivery-versus-payment clearing into the untrimmed pool can only lower the fixing or leave it unchanged when the untrimmed pool accounts for less than half of SOFR volume. New trades face a different test. If \$625 billion enters and \$500 billion switches out of the trimmed segment, more than 48\% of the new volume must trade at least two basis points above the old fixing for a two-point rise. This threshold is sharp on all 502 dates in our sample. We reconstruct the possible effects of transfers in both directions from three nested sets of published percentiles. For transfers of \$500 billion, the two extremes require different transaction books on 151 dates. An explicit threshold describes when access to previously trimmed volume removes this incompatibility. Applied to a historical change in the calculation, the same rank argument bounds the volume of high-rate trades that must have left the input data.
 
-\section{Two ways to add volume}
+\section{Clearing route changes and new volume in SOFR}
 
 Suppose two changes each add \$100 billion to the volume used to calculate an overnight rate. In the first, \$125 billion in new trades enters a segment subject to a 20\% lower trim. In the second, \$500 billion of existing trades moves from that segment to one with no trim. Give the incoming trades and the migrating trades the same high rate. The first change can push the fixing up and the second can push it down. The difference is where the extra \$100 billion comes from. In the second case the market already contained every one of the transferred dollars. Reducing the trim lets lower-rate trades back in.
 
@@ -54,7 +54,7 @@ Our first result gives the directional restriction and an exact test for the eff
 The identifying information here is the inclusion of each pool of transactions in the next. Brugler, Khomyn and Putniņš \cite{benchmark} estimate benchmark noise with a state-space model. We hold one day's trades fixed and change how the calculation treats them. We ask which changes to the inputs the observations require, in the spirit of the bounds for contaminated data in Horowitz and Manski \cite{manski}. Related extremal questions arise when only margins of a table are known \cite{dobra} or when several withdrawals must be evaluated on one auction book \cite{auction}. Here the constraints are on cumulative volume at selected rates. Their nesting yields a graph on price cuts, including a single additional inequality that connects opposite stresses.
 
 
-\section{The ranking dollar}
+\section{The marginal dollar in the volume ranking}
 
 \subsection{Pools and notation}
 
@@ -124,7 +124,7 @@ A necessary condition is $w>\theta$. Each additional dollar routed out of DVP ra
 For a \$500 billion transfer combined with \$625 billion of gross entry, $w$ must exceed \$300 billion. The share must exceed 48\%, compared with 40\% for the same entry alone. If total added \emph{post-trim} volume is fixed instead at \$500 billion, the transfer accounts for \$100 billion of it. Gross entry of \$500 billion supplies the rest, and the required high-rate share exceeds 50\%. These are accounting restrictions on hypothetical trades. Section~\ref{sec:entrants} shows exactly how far the public price data sharpen them.
 
 
-\section{What the releases identify}\label{sec:data}
+\section{Identification from public rate disclosures}\label{sec:data}
 
 \subsection{Data and the two experiments}
 
@@ -139,7 +139,7 @@ The smallest displayed values of $V$, $B$ and $V-B$ are 2,136, 767 and 1,339. Th
 
 There are two optimization problems. In the first, compute the lowest forward rate and the highest reverse rate separately over all feasible books. In the second, maximize $q^\uparrow-q^\downarrow$ on a \emph{single} feasible book. The transfers are alternatives. A dollar transferred under one scenario returns to its original pool before the other is applied. We impose no restrictions across days.
 
-\subsection{A date on which the two answers differ}\label{sec:dec}
+\subsection{Divergence of the two counterfactual rates}\label{sec:dec}
 
 \begin{center}
 \textbf{Table 1. December 26, 2024}\\[3pt]
@@ -232,7 +232,7 @@ Place the unobserved $d$ dollars below the support of the reconstructed pools. T
 \end{proof}
 
 
-\subsection{The cost of combining separate extremes}
+\subsection{Joint feasibility of extreme allocations}
 
 \begin{center}
 \textbf{Table 2. Sharp shifts at a \$500 billion transfer}\\[3pt]
@@ -288,7 +288,7 @@ The insensitivity of the retained bounds to the size of a positive transfer has 
 
 \emph{A lot-size check.} Impose the additional restriction that volumes at every tick come in \$10 million lots. Use displayed totals and transfers in increments of \$100 million. On every date one book attains the retained maximum spread \emph{simultaneously} for all such transfers from \$300 million through \$750 billion. To check this, tighten each strict rank inequality by one lot. At a \$300 million switch both shifted positions are integer multiples of a lot. The construction at that size gives $J,H$ and all three component measures in whole lots. At larger sizes the spread can only widen on that book, and Theorem~\ref{th:sample} prevents any widening. The same argument applies to the marginal minimum on its own book. At \$200 million the joint optimum remains possible on only 266 dates on this lattice. The one-lot tightening is exact there too, since every reported percentile position and target position is integral in lots. This is a granularity test, with no claim about the market's minimum trade size.
 
-\subsection{An overnight coupon}
+\subsection{Overnight coupon exposure}
 
 Consider a hypothetical \$10 billion coupon accruing from January 2, 2025 through January 2, 2026, excluding the final date. For each of 249 effective dates $i$, let $t_i$ count calendar days to the next effective date. The $t_i$ sum to 365. With rates $r_i$ in basis points, use the daily compounding convention \cite{method}
 \[
@@ -374,7 +374,7 @@ In particular, the extrema of $s_i$ are
 \end{equation}
 The lower value follows by using $b_j=\delta(i,j)-\delta(i,0)$ in the least completion. For the upper value take $b_j=\delta(0,i)-\delta(j,i)$ in the greatest completion. The latter vector also attains $b_i=\delta(0,i)$, so the two lower requirements in \eqref{eq:force} at a single cut can be checked together. For outer volume-cell tests we relax every lower rank amount using the lower endpoint of its total and every upper amount using the upper endpoint, allowing the terminal totals to vary over their cells. This enlarged system gives valid bounds. Sharpness in Theorem~\ref{th:sample} comes from separate feasible books with coherent totals.
 
-\subsection{The obstruction between two cuts}
+\subsection{Compatibility across two volume thresholds}
 
 There is a useful simplification if both targets lie between the outer quartiles. A marginal calculation gives an upper bound at the lower cut and a lower bound at the higher cut. A third number, the least amount of the middle pool forced between them, suffices to link the two.
 
@@ -406,13 +406,13 @@ By \eqref{eq:joint}, $c-a+\delta(j,i)\ge0$. If $v\le k$, the remaining sum is no
 For a reverse outcome at least $h$ the relevant cut is just before $h$ and its upper rank test is strict. An equality in the weak test can therefore be misleading. We use \eqref{eq:joint} to bound the range, then verify strict outcomes directly. For the second branch of \eqref{eq:second}, the extra restrictions in \eqref{eq:force} can be entered directly into the same graph.
 
 
-\section{What changed in the historical calculation?}\label{sec:old}
+\section{Historical changes in the fixing calculation}\label{sec:old}
 
 Before November 2024 the administrator removed DVP trades strictly below the DVP 25th volume percentile. The entire mass at that percentile survived. The new procedure removes a fixed 20\% and first excludes relevant trades between affiliates on a best-efforts basis \cite{consult,decision}. The New York Fed published indicative rates and volumes applying the revised calculation to earlier dates \cite{indicative}. For this exercise an official fixing and an indicative rate refer to the \emph{same day}. We can ask a question that a before-and-after time series cannot resolve. On which days does the change in the published volume fail to explain the change in rank if only the price trim is altered?
 
 The updated workbook has 1,216 dates from January 10, 2020 through November 21, 2024. The earlier 1,116 observations through June 28, 2024 agree with the original consultation workbook. August 5, 2021 is absent because of contingency inputs. We set aside 23 dates from January 9 through February 9, 2023 inclusive. The workbook notes that some trades with a new security identifier prefix were missing from production and included retrospectively. Such additions would violate a pure deletion model. The same notes explain how retrospective identification of affiliates extends back to January 2020. We report the period before January 24, 2022 separately because production changed its data source then \cite{method,decision}.
 
-\subsection{A restriction that does not require names}
+\subsection{A restriction using anonymous records}
 
 Write $V,q$ for old production and $V',q'$ for the indicative release. Use $U_{>c}$ and $U'_{>c}$ for the gross upper tails before each price trim. As long as the respective untrimmed components account for less than half of each published total, \eqref{eq:upper} holds for \emph{any} removal from the bottom of DVP. Hence
 \begin{equation}\label{eq:hist}
@@ -477,7 +477,7 @@ Mixing a weak lower-bound book with the interior book at this same $f$ preserves
 If $q'<q$ and $V'\le V$, \eqref{eq:hist} excludes zero. In all other displayed cases the program constructs a strict zero-deletion book. The only additional rounded case with $q'<q$ and equal displayed volumes is January 29, 2021. Raising $V'$ by $.25$ within its reporting cell gives a strict zero-deletion example there.
 \end{proof}
 
-\subsection{What the historical comparison reveals}
+\subsection{Historical evidence on clearing routes}
 
 \begin{center}
 \textbf{Table 3. Indicative minus official, by effective date}\\[3pt]
@@ -502,7 +502,7 @@ At displayed volumes the infimum is positive on 30 dates and zero is excluded on
 The magnitude of total deletions is much less tightly pinned down. Across dates the median upper endpoint allowing for rounding is 57.83. Even a positive lower bound on the disappearance of high-rate volume does not identify which institutions traded or why a trade was excluded. The paired calculation is informative about the direction of the change in the raw upper tail precisely because the new ranking dollar sometimes moves in the opposite direction.
 
 
-\section{What to disclose}
+\section{Disclosure implications}
 
 The two experiments suggest a small addition to the daily statistics. A user evaluating switches among retained trades needs the distance from the median position to the lower and upper edges of the fixing bin. Those two distances give the exact transfer sizes at which the rate first changes. A user evaluating a possible two-tick rise after entry needs the cumulative excess $s_{q+1}-M$ as well. In the region where the untrimmed component stays below the new median, this last number raises the required high-rate inflow dollar for dollar. These quantities describe the sensitivity of the calculation without identifying a single counterparty. Whether their release would itself affect trading is a separate design question.
 
@@ -519,8 +519,7 @@ The main program \texttt{verify.py} reconstructs the daily certificates with int
 
 \Needspace{8\baselineskip}
 \section*{Acknowledgment}
-
-Zirun Nie proposed pursuing finance research with reproducible public data and requested a critical review of the results. Astra, the GPT-6-family assistant in OpenAI Codex, selected the question, developed the arguments, assembled the public releases, wrote and ran the reconstruction and audit programs, and drafted the manuscript. Both programs were written by the same assistant. The second calculation provides a separate implementation of the checks.
+I proposed pursuing finance research with reproducible public data and requested a critical review of the results. Astra, an AI assistant from OpenAI, selected the question, developed the arguments, assembled the public releases, wrote and ran the reconstruction and audit programs, and drafted the manuscript. Both programs were written by the same assistant. The second calculation provides a separate implementation of the checks. The model belonged to the GPT-6 family.
 
 \begin{thebibliography}{99}
 \raggedright
